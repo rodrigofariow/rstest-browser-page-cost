@@ -1,0 +1,5 @@
+node_modules
+results
+src/generated
+tests/*.test.tsx
+.rstest

@@ -2,8 +2,8 @@
 
 A self-contained reproduction for two rstest issues:
 
-- **Page reuse with `setupFiles`**: how much CPU, wall time and memory a project spends on a fresh `BrowserContext` + page per test file, against reusing a page per worker (`isolate: false`).
-- **Runner-page prewarm**: what prewarming costs when the workers already use every CPU, and what it gains when CPUs are spare.
+- **Page reuse with `setupFiles`** ([#2306](https://github.com/web-infra-dev/rstest/issues/2306)): how much CPU, wall time and memory a project spends on a fresh `BrowserContext` + page per test file, against reusing a page per worker (`isolate: false`).
+- **Runner-page prewarm** ([#2307](https://github.com/web-infra-dev/rstest/issues/2307)): what prewarming costs when the workers already use every CPU, and what it gains when CPUs are spare.
 
 Both comparisons run on the published 1.0.0-beta.2 packages. Page reuse needs no patch: this project has no `setupFiles`, which today's rstest requires for reuse. Each test file registers its own `afterEach` instead, which is what a setup file would do for it under the proposal. Prewarm has no option, so its "off" runs set the `PREWARM_CAP_PER_BROWSER` constant to 0 in `node_modules` for the run and restore it after.
 
